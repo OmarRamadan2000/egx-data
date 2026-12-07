@@ -101,6 +101,15 @@
       "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=284308",
       "reviewedAt": "2026-12-07"
     },
+    "EASB": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 33689706.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsType=EGX&newsId=46174404",
+      "reviewedAt": "2026-12-07"
+    },
     "EEII": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -171,6 +180,15 @@
       "consolidated": false,
       "netIncome": 1358398730.0,
       "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=292780",
+      "reviewedAt": "2026-12-07"
+    },
+    "IDRE": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": -416940.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297763",
       "reviewedAt": "2026-12-07"
     },
     "ISMA": {
@@ -263,6 +281,15 @@
       "source": "https://old-www1.mubasher.info/news/4696157/",
       "reviewedAt": "2026-12-07"
     },
+    "NHPS": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 18546932.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact_ar?newsId=46154513",
+      "reviewedAt": "2026-12-07"
+    },
     "ODIN": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -279,6 +306,15 @@
       "consolidated": true,
       "netIncome": -884128000.0,
       "source": "https://beta.egx.com.eg/ar/news/298011",
+      "reviewedAt": "2026-12-07"
+    },
+    "OLFI": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 770974589.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297185",
       "reviewedAt": "2026-12-07"
     },
     "PRMH": {
@@ -351,6 +387,15 @@
       "consolidated": true,
       "netIncome": 1379194859.0,
       "source": "https://beta.egx.com.eg/ar/news/297996",
+      "reviewedAt": "2026-12-07"
+    },
+    "UNIP": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 15527046.0,
+      "source": "https://beta.egx.com.eg/ar/news/298472",
       "reviewedAt": "2026-12-07"
     }
   }
