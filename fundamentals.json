@@ -38,6 +38,15 @@
       "source": "https://www.egx.com.eg/ar/NewsDetails.aspx?NewsID=298266",
       "reviewedAt": "2026-12-07"
     },
+    "ALUM": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 11420000.0,
+      "source": "https://www.arabfinance.com/en/news/newdetails/arab-aluminum-becomes-profitable-in-9-months",
+      "reviewedAt": "2026-12-07"
+    },
     "AMER": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -92,6 +101,15 @@
       "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297769",
       "reviewedAt": "2026-12-07"
     },
+    "BIGP": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": true,
+      "netIncome": -1164586.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsId=46068293&newsType=EGX",
+      "reviewedAt": "2026-12-07"
+    },
     "BQDC": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -108,6 +126,15 @@
       "consolidated": false,
       "netIncome": 40180135.0,
       "source": "https://beta.egx.com.eg/ar/news/298118",
+      "reviewedAt": "2026-12-07"
+    },
+    "CEFM": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 3,
+      "consolidated": false,
+      "netIncome": 28372956.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsId=46181737&newsType=MIST",
       "reviewedAt": "2026-12-07"
     },
     "COPR": {
@@ -135,6 +162,24 @@
       "consolidated": false,
       "netIncome": 33689706.0,
       "source": "https://www.sigma-cap.com/main/news_page_exact?newsType=EGX&newsId=46174404",
+      "reviewedAt": "2026-12-07"
+    },
+    "EBSC": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 12706076.0,
+      "source": "https://financialfilings.com/filings/osool-esb-securities-brokerage/earnings-release/2026/76247991/",
+      "reviewedAt": "2026-12-07"
+    },
+    "EDFM": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 205235968.0,
+      "source": "https://english.mubasher.com/news/4670245/",
       "reviewedAt": "2026-12-07"
     },
     "EEII": {
@@ -191,6 +236,24 @@
       "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297861",
       "reviewedAt": "2026-12-07"
     },
+    "ELWA": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": -4812459.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsId=46161985&newsType=EGX",
+      "reviewedAt": "2026-12-07"
+    },
+    "EOSB": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 1968876.0,
+      "source": "https://foudalens.com/en/news/297912",
+      "reviewedAt": "2026-12-07"
+    },
     "GIHD": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -198,6 +261,15 @@
       "consolidated": false,
       "netIncome": 15481901.0,
       "source": "https://www.egx.com.eg/ar/BulletinNews.aspx?BCODE=346905&All=",
+      "reviewedAt": "2026-12-07"
+    },
+    "GSSC": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 358884405.0,
+      "source": "https://english-old.mubasher.info/news/4690243/",
       "reviewedAt": "2026-12-07"
     },
     "GTWL": {
@@ -299,6 +371,15 @@
       "source": "https://egx.com.eg/ar/NewsDetails.aspx?NewsID=298349",
       "reviewedAt": "2026-12-07"
     },
+    "MMAT": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": false,
+      "netIncome": -2599116.0,
+      "source": "https://financialfilings.com/filings/marsa-marsa-alam-for-tourism-development/earnings-release/2026/74013088/",
+      "reviewedAt": "2026-12-07"
+    },
     "MOSC": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -317,6 +398,15 @@
       "source": "https://old-www1.mubasher.info/news/4696157/",
       "reviewedAt": "2026-12-07"
     },
+    "NEDA": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": -3999508.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsId=46176411&newsType=MIST",
+      "reviewedAt": "2026-12-07"
+    },
     "NHPS": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -324,6 +414,15 @@
       "consolidated": false,
       "netIncome": 18546932.0,
       "source": "https://www.sigma-cap.com/main/news_page_exact_ar?newsId=46154513",
+      "reviewedAt": "2026-12-07"
+    },
+    "OCPH": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 222833718.0,
+      "source": "https://foudalens.com/en/news/297551",
       "reviewedAt": "2026-12-07"
     },
     "ODIN": {
@@ -387,6 +486,15 @@
       "consolidated": false,
       "netIncome": 51025408.0,
       "source": "https://beta.egx.com.eg/ar/news/297790",
+      "reviewedAt": "2026-12-07"
+    },
+    "SCFM": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 89471000.0,
+      "source": "https://english.mubasher.info/news/4665466/",
       "reviewedAt": "2026-12-07"
     },
     "SMFR": {
@@ -459,6 +567,15 @@
       "consolidated": false,
       "netIncome": 15527046.0,
       "source": "https://beta.egx.com.eg/ar/news/298472",
+      "reviewedAt": "2026-12-07"
+    },
+    "UNIT": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 308938633.0,
+      "source": "https://www.sigma-cap.com/main/news_page_exact?newsId=46181454&newsType=EGX",
       "reviewedAt": "2026-12-07"
     },
     "ZEOT": {
