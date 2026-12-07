@@ -2,6 +2,15 @@
   "version": 1,
   "updated": "2026-12-07",
   "companies": {
+    "AFDI": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 39205526.0,
+      "source": "https://www.egx.com.eg/ar/NewsDetails.aspx?NewsID=297986",
+      "reviewedAt": "2026-12-07"
+    },
     "AIFI": {
       "currency": "EGP",
       "periodEnd": "2025-12-31",
@@ -110,6 +119,15 @@
       "source": "https://beta.egx.com.eg/ar/news/297868",
       "reviewedAt": "2026-12-07"
     },
+    "EHDR": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 72870741.0,
+      "source": "https://www.egx.com.eg/ar/NewsDetails.aspx?NewsID=297133",
+      "reviewedAt": "2026-12-07"
+    },
     "ELKA": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -164,6 +182,15 @@
       "source": "https://foudalens.com/ar/news/297556",
       "reviewedAt": "2026-12-07"
     },
+    "KWIN": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 13883778.0,
+      "source": "https://www.egx.com.eg/ar/NewsDetails.aspx?NewsID=297231",
+      "reviewedAt": "2026-12-07"
+    },
     "MAAL": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -191,6 +218,15 @@
       "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297545",
       "reviewedAt": "2026-12-07"
     },
+    "MENA": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 13757770.0,
+      "source": "https://beta.egx.com.eg/ar/news/297758",
+      "reviewedAt": "2026-12-07"
+    },
     "MEPA": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -198,6 +234,24 @@
       "consolidated": false,
       "netIncome": 9392757.0,
       "source": "https://beta.egx.com.eg/ar/news/297875",
+      "reviewedAt": "2026-12-07"
+    },
+    "MILS": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 3,
+      "consolidated": false,
+      "netIncome": 16897332.0,
+      "source": "https://egx.com.eg/ar/NewsDetails.aspx?NewsID=298349",
+      "reviewedAt": "2026-12-07"
+    },
+    "MOSC": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 3,
+      "consolidated": false,
+      "netIncome": 20721122.0,
+      "source": "https://oacapitalegx.com/markets/egypt/financials",
       "reviewedAt": "2026-12-07"
     },
     "NARE": {
@@ -209,6 +263,15 @@
       "source": "https://old-www1.mubasher.info/news/4696157/",
       "reviewedAt": "2026-12-07"
     },
+    "ODIN": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 99953261.0,
+      "source": "https://foudalens.com/ar/news/297151",
+      "reviewedAt": "2026-12-07"
+    },
     "OIH": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -218,6 +281,24 @@
       "source": "https://beta.egx.com.eg/ar/news/298011",
       "reviewedAt": "2026-12-07"
     },
+    "PRMH": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 64027866.0,
+      "source": "https://beta.egx.com.eg/ar/news/298006",
+      "reviewedAt": "2026-12-07"
+    },
+    "RACC": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 253186523.0,
+      "source": "https://foudalens.com/ar/news/297356",
+      "reviewedAt": "2026-12-07"
+    },
     "RREI": {
       "currency": "EGP",
       "periodEnd": "2026-09-30",
@@ -225,6 +306,15 @@
       "consolidated": false,
       "netIncome": 51025408.0,
       "source": "https://beta.egx.com.eg/ar/news/297790",
+      "reviewedAt": "2026-12-07"
+    },
+    "SMFR": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 101845099.0,
+      "source": "https://foudalens.com/ar/news/297270",
       "reviewedAt": "2026-12-07"
     },
     "SPMD": {
