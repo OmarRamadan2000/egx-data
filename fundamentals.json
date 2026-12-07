@@ -460,6 +460,16 @@
       "netIncome": 15527046.0,
       "source": "https://beta.egx.com.eg/ar/news/298472",
       "reviewedAt": "2026-12-07"
+    },
+    "ZEOT": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 65320510.08464193,
+      "equity": 257061530.24363562,
+      "source": "https://www.mubasher.info/markets/CASE/stocks/ZEOT/fundamental-analysis",
+      "reviewedAt": "2026-12-07"
     }
   }
 }
