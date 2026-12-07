@@ -1,5 +1,132 @@
 {
   "version": 1,
   "updated": "2026-12-07",
-  "companies": {}
+  "companies": {
+    "AIFI": {
+      "currency": "EGP",
+      "periodEnd": "2025-12-31",
+      "periodMonths": 12,
+      "consolidated": true,
+      "netIncome": -7323118.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=287513",
+      "reviewedAt": "2026-12-07"
+    },
+    "AMER": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 199754311.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297796",
+      "reviewedAt": "2026-12-07"
+    },
+    "AMII": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": false,
+      "netIncome": -9897927.0,
+      "source": "https://beta.egx.com.eg/ar/news/297921",
+      "reviewedAt": "2026-12-07"
+    },
+    "ASPI": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": true,
+      "netIncome": 74735265.0,
+      "source": "https://egx.com.eg/en/NewsDetails.aspx?NewsID=293994",
+      "reviewedAt": "2026-12-07"
+    },
+    "ATQA": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 175645884.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297769",
+      "reviewedAt": "2026-12-07"
+    },
+    "COPR": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 12922140.0,
+      "source": "https://www.egx.com.eg/ar/NewsDetails.aspx?NewsID=297218",
+      "reviewedAt": "2026-12-07"
+    },
+    "CRST": {
+      "currency": "EGP",
+      "periodEnd": "2025-12-31",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 77700450.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=284308",
+      "reviewedAt": "2026-12-07"
+    },
+    "GTWL": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": false,
+      "netIncome": 24440849.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=293111",
+      "reviewedAt": "2026-12-07"
+    },
+    "HELI": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": false,
+      "netIncome": 1358398730.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=292780",
+      "reviewedAt": "2026-12-07"
+    },
+    "MAAL": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": false,
+      "netIncome": 163542709.0,
+      "source": "https://beta.egx.com.eg/ar/news/297694",
+      "reviewedAt": "2026-12-07"
+    },
+    "MBSC": {
+      "currency": "EGP",
+      "periodEnd": "2025-12-31",
+      "periodMonths": 12,
+      "consolidated": false,
+      "netIncome": 3942579785.0,
+      "source": "https://egx.com.eg/en/NewsDetails.aspx?NewsID=286807",
+      "reviewedAt": "2026-12-07"
+    },
+    "MCRO": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": 180341102.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297545",
+      "reviewedAt": "2026-12-07"
+    },
+    "OIH": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 9,
+      "consolidated": true,
+      "netIncome": -884128000.0,
+      "source": "https://beta.egx.com.eg/ar/news/298011",
+      "reviewedAt": "2026-12-07"
+    },
+    "SVCE": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 6,
+      "consolidated": true,
+      "netIncome": 135839176.0,
+      "source": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=296917",
+      "reviewedAt": "2026-12-07"
+    }
+  }
 }
