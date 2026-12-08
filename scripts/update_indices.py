@@ -37,6 +37,7 @@ INDICES = {
     "EGX70": ("EGX70 EWI", 70),
     "EGX100": ("EGX100 EWI", 100),
     "EGX35LV": ("EGX35-LV", 35),
+    "SHARIAH": ("SHARIAH", 33),
 }
 # Allowed distance from the expected size: a few companies list two share
 # lines (EGP and USD), and the exchange can add or drop one at a review.

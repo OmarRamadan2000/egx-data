@@ -11,7 +11,7 @@ A GitHub Action (`.github/workflows/update.yml`) runs `scripts/update_fundamenta
 
 Amounts are in full currency units. A company is skipped when Mubasher can't value it itself (no P/E or P/B, usually because it reports in another currency), or when its figures don't match Mubasher's own P/E and P/B at the live price. If Mubasher fails for a company, its previous entry is kept. An entry is never replaced by figures for an older period. If most companies fail, nothing is written and the run fails, and GitHub emails the repository owner.
 
-The same job runs `scripts/update_indices.py`, which writes `indices.json`: the stocks in each index (EGX30, EGX70, EGX100), for the app's index pages. A list whose size is far from the index's is not published (Mubasher's EGX35-LV list currently has about 54 stocks, so it is left out), EGX30 stocks are removed from EGX70, and a list Mubasher fails for keeps its previous version.
+The same job runs `scripts/update_indices.py`, which writes `indices.json`: the stocks in each index (EGX30, EGX70, EGX100, EGX33 Shariah), for the app's index pages. A list whose size is far from the index's is not published (Mubasher's EGX35-LV list currently has about 54 stocks, so it is left out), EGX30 stocks are removed from EGX70, and a list Mubasher fails for keeps its previous version.
 
 Run them by hand:
 
