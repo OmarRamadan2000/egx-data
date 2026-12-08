@@ -175,8 +175,15 @@ def figures(symbol, cid, today, tv, prev):
     drop = suspect(fin, income[end], equity.get(end), tv)
     if drop == REJECT:
         return REJECT
+    parent_equity = None
     if "equity" in drop:
+        # The total includes minority interests: no good for BVPS or the
+        # share count. The parent's share follows from Mubasher's ratios:
+        # P/E / P/B = BVPS / EPS = parent equity / net income.
         equity = {}
+        pe, pb = num(fin.get("pe_Ratio")), num(fin.get("pb_Ratio"))
+        if pe and pb:
+            parent_equity = round(income[end] * pe / pb)
 
     entry = {
         "currency": tv.get("currency", "EGP"),
@@ -188,6 +195,8 @@ def figures(symbol, cid, today, tv, prev):
         entry["netIncome"] = income[end]
     if end in equity:
         entry["equity"] = equity[end]
+    elif parent_equity:
+        entry["equity"] = parent_equity
     if end in revenue:
         entry["revenue"] = revenue[end]
 
