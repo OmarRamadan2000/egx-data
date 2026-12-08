@@ -48,6 +48,7 @@ MIN_SUCCESS = 0.5      # below this share of companies, publish nothing
 MAX_AGE_YEARS = 2      # older figures are dropped rather than shown
 # The slow yearly-figures calls stop this long after the start; the rest
 # are picked up by the next run.
+REFRESH = False  # --refresh: fetch the yearly figures again
 SLOW_DEADLINE = time.monotonic() + 15 * 60
 
 
@@ -199,7 +200,7 @@ def figures(symbol, cid, today, tv, prev):
     # Yearly figures only change with a new statement: reuse what the last
     # run found for this period.
     if (prev and prev.get("source") == SOURCE % symbol
-            and prev.get("periodEnd") == entry["periodEnd"]):
+            and prev.get("periodEnd") == entry["periodEnd"] and not REFRESH):
         for k in ("dividendPerShare", "shares"):
             if k in prev:
                 entry[k] = prev[k]
@@ -244,56 +245,75 @@ AGREE = (0.6, 1.6)
 
 def suspect(fin, net_income, equity, tv):
     """Which figures disagree with Mubasher's own P/E and P/B: a set of
-    "netIncome"/"equity", or REJECT for the whole company.
+    "equity", or REJECT for the whole company.
 
-    Mubasher gives no ratios when it can't value the company, typically
-    because the statements are in another currency (e.g. ORAS reports in
-    US dollars). With the live price and share count, each ratio implies a
-    per-share figure to compare ours with:
-      * off by 10x or more: a currency or unit mix-up, reject;
-      * both off by the same factor: Mubasher and the live feed count the
-        shares differently (a bonus issue, say), the figures are fine;
-      * one off: that figure is the odd one out (equity with minority
-        interests, typically), drop it."""
+    * No ratios at all: Mubasher can't value the company, typically because
+      the statements are in another currency (ORAS reports in US dollars).
+    * Equity / net income must equal P/E / P/B (the price cancels out).
+      When it doesn't, the total equity holds minority interests that the
+      per-share book value leaves out (NAPR, TMGH), so it is dropped rather
+      than give a wrong P/B and ROE.
+    * With the live price and share count, the per-share figures the
+      ratios imply are compared with ours: 10x or more off is a currency or
+      unit mix-up; both off by one factor is only a different share count
+      (the app uses the live one); net income alone far off means Mubasher
+      contradicts itself."""
     pe, pb = num(fin.get("pe_Ratio")), num(fin.get("pb_Ratio"))
     if pe is None and pb is None:
         return REJECT
+    bad = set()
+    if pe and pb and equity and net_income:
+        if not 0.8 < (equity / net_income) / (pe / pb) < 1.25:
+            bad.add("equity")
     price, shares = tv.get("price"), tv.get("shares")
     if not price or not shares:
-        return set()
-    ratios = {}
-    if pe:
-        ratios["netIncome"] = (net_income / shares) / (price / pe)
-    if pb and equity:
-        ratios["equity"] = (equity / shares) / (price / pb)
-    if any(not 0.1 < r < 10 for r in ratios.values()):
+        return bad
+    r_income = (net_income / shares) / (price / pe) if pe else None
+    r_equity = ((equity / shares) / (price / pb)
+                if pb and equity and "equity" not in bad else None)
+    known = [r for r in (r_income, r_equity) if r is not None]
+    if any(not 0.1 < r < 10 for r in known):
         return REJECT
-    if len(ratios) == 2:
-        r1, r2 = ratios.values()
-        if 0.8 < r1 / r2 < 1.25:
-            return set()
-    bad = {k for k, r in ratios.items() if not AGREE[0] < r < AGREE[1]}
-    if bad and bad == set(ratios):
+    if r_income and r_equity and 0.8 < r_income / r_equity < 1.25:
+        return bad
+    if r_income is not None and not AGREE[0] < r_income < AGREE[1]:
         return REJECT
+    if r_equity is not None and not AGREE[0] < r_equity < AGREE[1]:
+        bad.add("equity")
     return bad
 
 
 def share_count(latest, years, by_year, income, equity):
-    """Shares at the end of the latest full year: equity / BVPS.
+    """Shares from the latest full year: net income / EPS.
 
-    BVPS is per year-end share; EPS is per average share over the year, so
-    after a capital increase income / EPS undercounts (NAPR 2025: 212M from
-    EPS against 268M from BVPS). EPS is only the fallback. Per-share figures
-    under 0.05 are skipped: their 2-decimal rounding is too coarse."""
+    Not equity / BVPS: Mubasher's total equity includes minority interests
+    that its BVPS leaves out, which overcounts (NAPR 2025: 268M that way,
+    against the 211.7M its IPO prospectus gives and income / EPS matches).
+    BVPS is only the fallback. Per-share figures under 0.05 are skipped:
+    their 2-decimal rounding is too coarse."""
     for y in sorted(years, reverse=True):
         q4 = dt.date(y, 12, 31)
-        for name, amounts in (("BVPS", equity), ("EPS", income)):
+        for name, amounts in (("EPS", income), ("BVPS", equity)):
             per_share = by_year.get(name, {}).get(y)
-            if per_share and abs(per_share) >= 0.05 and q4 in amounts:
-                shares = amounts[q4] / per_share
-                if shares > 0:
-                    return shares
+            if not per_share or abs(per_share) < 0.05 or q4 not in amounts:
+                continue
+            if name == "BVPS" and not clean_equity(y, by_year, income, equity):
+                continue
+            shares = amounts[q4] / per_share
+            if shares > 0:
+                return shares
     return None
+
+
+def clean_equity(y, by_year, income, equity):
+    """Year y's equity / income matches its P/E / P/B, so the equity has
+    no minority interests the BVPS leaves out (see [suspect])."""
+    q4 = dt.date(y, 12, 31)
+    pe = by_year.get("P/E Ratio (x)", {}).get(y)
+    pb = by_year.get("P/B Ratio (x)", {}).get(y)
+    ni, eq = income.get(q4), equity.get(q4)
+    return bool(pe and pb and ni and eq
+                and 0.8 < (eq / ni) / (pe / pb) < 1.25)
 
 
 def same(a, b):
@@ -306,7 +326,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated symbols")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--refresh", action="store_true",
+                    help="fetch yearly figures again, not reusing the file's")
     args = ap.parse_args()
+    global REFRESH
+    REFRESH = args.refresh
 
     today = dt.date.today()
     with open(OUT, encoding="utf-8") as f:
