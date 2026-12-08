@@ -2,8 +2,9 @@
 """Refresh fundamentals.json from Mubasher (english.mubasher.info).
 
 For every EGX company Mubasher lists, takes the trailing-twelve-month net
-income, the latest equity and revenue, and the last dividend per share,
-and writes them in the format the EGX Market app reads
+income and revenue (now and a year earlier, for growth), the latest equity,
+and, where the live feed lacks them, the last dividend per share and the
+last year-end total debt, and writes them in the format the EGX Market app reads
 (lib/core/models/statement_figures.dart in the app's repository).
 
 Runs unattended (see .github/workflows/update.yml); standard library only.
@@ -140,11 +141,12 @@ def tradingview():
         res = http_json(TRADINGVIEW, {
             "range": [0, 2000],
             "columns": ["name", "fundamental_currency_code", "market_cap_basic",
-                        "close", "total_shares_outstanding"],
+                        "close", "total_shares_outstanding", "debt_to_equity"],
         })
         return {
             r["d"][0]: {"currency": r["d"][1] or "EGP", "has_cap": bool(r["d"][2]),
-                        "price": r["d"][3], "shares": r["d"][4]}
+                        "price": r["d"][3], "shares": r["d"][4],
+                        "has_debt": r["d"][5] is not None}
             for r in res.get("data", [])
         }
     except Exception as e:  # noqa: BLE001 - optional source
@@ -199,18 +201,25 @@ def figures(symbol, cid, today, tv, prev):
         entry["equity"] = parent_equity
     if end in revenue:
         entry["revenue"] = revenue[end]
+    # The same trailing twelve months a year earlier, for growth.
+    ago = year_before(end)
+    if "netIncome" in entry and ago in income:
+        entry["netIncomeYearAgo"] = income[ago]
+    if "revenue" in entry and ago in revenue:
+        entry["revenueYearAgo"] = revenue[ago]
 
     # The yearly figures below come from a slow endpoint (6-30 s a call), so
-    # it is only asked for stocks that need a share count: the live feed has
-    # no market cap for them (and none of their other figures either).
-    # The live feed covers dividend yield for the rest.
-    if tv.get("has_cap"):
+    # it is only asked for stocks the live feed lacks figures for: a share
+    # count (no market cap, and then none of its other figures either), or
+    # debt. The live feed covers the rest.
+    needs_shares = not tv.get("has_cap")
+    if not needs_shares and tv.get("has_debt"):
         return entry
     # Yearly figures only change with a new statement: reuse what the last
     # run found for this period.
     if (prev and prev.get("source") == SOURCE % symbol
-            and prev.get("periodEnd") == entry["periodEnd"] and not REFRESH):
-        for k in ("dividendPerShare", "shares"):
+            and prev.get("yearlyChecked") == entry["periodEnd"] and not REFRESH):
+        for k in ("dividendPerShare", "shares", "totalDebt", "yearlyChecked"):
             if k in prev:
                 entry[k] = prev[k]
         return entry
@@ -222,6 +231,7 @@ def figures(symbol, cid, today, tv, prev):
     # live feed can't give one (it is derived from a full year, so a bonus
     # issue since then would make it stale: the feed's count is better).
     ratios = {}
+    fetched = False
     try:
         data = mubasher(
             "/companyFinancials/v2/financials/ratio-and-growth-rates",
@@ -231,6 +241,7 @@ def figures(symbol, cid, today, tv, prev):
         for section in data:
             for row in section.get("values", []):
                 ratios[row.get("name")] = row.get("values") or []
+        fetched = True
     except Exception as e:  # noqa: BLE001 - optional figures
         log("  ratios failed for %s: %s" % (cid, e))
     years = [int(y) for y in ratios.get("Calendar Year", []) if str(y).isdigit()]
@@ -239,13 +250,28 @@ def figures(symbol, cid, today, tv, prev):
 
     if years:
         latest = max(years)
-        dps = by_year.get("Dividend Per Share", {}).get(latest)
-        if dps is not None and dps >= 0:
-            entry["dividendPerShare"] = dps
-        shares = share_count(latest, years, by_year, income, equity)
-        if shares:
-            entry["shares"] = round(shares)
+        if needs_shares:
+            dps = by_year.get("Dividend Per Share", {}).get(latest)
+            if dps is not None and dps >= 0:
+                entry["dividendPerShare"] = dps
+            shares = share_count(latest, years, by_year, income, equity)
+            if shares:
+                entry["shares"] = round(shares)
+        # Year-end borrowings; the app divides them by the latest equity.
+        debt = by_year.get("Total Debt", {}).get(latest)
+        if (debt is not None and debt >= 0
+                and (today - dt.date(latest, 12, 31)).days <= 365 * MAX_AGE_YEARS):
+            entry["totalDebt"] = debt
+    if fetched:
+        # Marks the yearly figures as looked up for this period, so later
+        # runs reuse them (or their absence) instead of asking again.
+        entry["yearlyChecked"] = entry["periodEnd"]
     return entry
+
+
+def year_before(d):
+    """The same quarter end a year earlier (quarter ends are never Feb 29)."""
+    return d.replace(year=d.year - 1)
 
 
 REJECT = "reject"
