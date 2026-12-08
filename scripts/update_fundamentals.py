@@ -279,20 +279,20 @@ def suspect(fin, net_income, equity, tv):
 
 
 def share_count(latest, years, by_year, income, equity):
-    """Shares = equity / BVPS (or income / EPS) of the latest full year.
-    The larger per-share figure is used: its 2-decimal rounding errs least."""
+    """Shares at the end of the latest full year: equity / BVPS.
+
+    BVPS is per year-end share; EPS is per average share over the year, so
+    after a capital increase income / EPS undercounts (NAPR 2025: 212M from
+    EPS against 268M from BVPS). EPS is only the fallback. Per-share figures
+    under 0.05 are skipped: their 2-decimal rounding is too coarse."""
     for y in sorted(years, reverse=True):
         q4 = dt.date(y, 12, 31)
-        options = []
-        bvps = by_year.get("BVPS", {}).get(y)
-        if bvps and q4 in equity:
-            options.append((abs(bvps), equity[q4] / bvps))
-        eps = by_year.get("EPS", {}).get(y)
-        if eps and q4 in income:
-            options.append((abs(eps), income[q4] / eps))
-        options = [o for o in options if o[1] > 0 and o[0] >= 0.05]
-        if options:
-            return max(options)[1]
+        for name, amounts in (("BVPS", equity), ("EPS", income)):
+            per_share = by_year.get(name, {}).get(y)
+            if per_share and abs(per_share) >= 0.05 and q4 in amounts:
+                shares = amounts[q4] / per_share
+                if shares > 0:
+                    return shares
     return None
 
 
