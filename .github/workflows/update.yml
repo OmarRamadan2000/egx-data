@@ -1,0 +1,42 @@
+name: Update fundamentals
+
+on:
+  schedule:
+    # Every day at 15:00 UTC (17:00/18:00 Cairo), after the EGX close.
+    - cron: "0 15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fundamentals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Fails (and GitHub emails the owner) when Mubasher can't be read;
+      # the published file is left as it was.
+      - name: Fetch figures from Mubasher
+        run: python3 scripts/update_fundamentals.py
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- fundamentals.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fundamentals.json
+          git commit -m "Update fundamentals from Mubasher ($(date -u +%F))"
+          git push

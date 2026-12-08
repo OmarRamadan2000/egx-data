@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Refresh fundamentals.json from Mubasher (english.mubasher.info).
+
+For every EGX company Mubasher lists, takes the trailing-twelve-month net
+income, the latest equity and revenue, and the last dividend per share,
+and writes them in the format the EGX Market app reads
+(lib/core/models/statement_figures.dart in the app's repository).
+
+Runs unattended (see .github/workflows/update.yml); standard library only.
+
+Safety rules, so a bad run can never make the published file worse:
+  * a company Mubasher fails for keeps its previous entry;
+  * an entry is only replaced by figures for the same or a later period;
+  * when most companies fail (Mubasher down, API changed, blocked), nothing
+    is written and the script exits non-zero, so GitHub emails the owner;
+  * the file (and its `updated` date) only changes when a figure does.
+
+Usage:
+    python3 scripts/update_fundamentals.py [--only COMI,SUGR] [--dry-run]
+"""
+import argparse
+import concurrent.futures
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "fundamentals.json")
+
+MUBASHER = "https://english.mubasher.info/api/v1/tadawuly"
+TRADINGVIEW = "https://scanner.tradingview.com/egypt/scan"
+HEADERS = {
+    # Cloudflare answers 403 without a browser-like User-Agent.
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/140.0 Safari/537.36"),
+    "Accept": "application/json",
+    "Referer": "https://english.mubasher.info/",
+}
+PAUSE = 0.4            # seconds between one worker's Mubasher requests
+WORKERS = 4
+SOURCE = "https://english.mubasher.info/markets/EGX/stocks/%s"
+MIN_SUCCESS = 0.5      # below this share of companies, publish nothing
+MAX_AGE_YEARS = 2      # older figures are dropped rather than shown
+# The slow yearly-figures calls stop this long after the start; the rest
+# are picked up by the next run.
+SLOW_DEADLINE = time.monotonic() + 15 * 60
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def http_json(url, data=None, tries=3, timeout=30):
+    body = json.dumps(data).encode() if data is not None else None
+    headers = dict(HEADERS)
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, data=body, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, ValueError) as e:
+            if attempt == tries - 1:
+                raise
+            # 4xx other than 429 won't get better by waiting.
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
+class NoData(Exception):
+    """Mubasher has no figures for this company (not an error)."""
+
+
+def mubasher(path, timeout=30, tries=3, **params):
+    url = MUBASHER + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    time.sleep(PAUSE)
+    res = http_json(url, timeout=timeout, tries=tries)
+    if res.get("data") is None:
+        message = str(res.get("message"))
+        if "not available" in message:
+            raise NoData(message)
+        raise ValueError("no data: %s" % message)
+    return res["data"]
+
+
+def num(v):
+    """Mubasher prints negatives in parentheses: '(3.70)' -> -3.7."""
+    if v is None:
+        return None
+    s = str(v).strip().replace(",", "")
+    if s in ("", "--", "-"):
+        return None
+    neg = s.startswith("(") and s.endswith(")")
+    if neg:
+        s = s[1:-1]
+    try:
+        x = float(s)
+    except ValueError:
+        return None
+    return -x if neg else x
+
+
+def period_end(label):
+    """'Q3 2026' -> 2026-09-30; '2025' -> 2025-12-31."""
+    parts = label.split()
+    if len(parts) == 2 and parts[0][:1] == "Q":
+        q, y = int(parts[0][1:]), int(parts[1])
+    else:
+        q, y = 4, int(parts[0])
+    month = q * 3
+    nxt = dt.date(y + (month == 12), month % 12 + 1, 1)
+    return nxt - dt.timedelta(days=1)
+
+
+def series(rows):
+    """[{time, value}] -> {period end: value}."""
+    out = {}
+    for r in rows or []:
+        try:
+            end = period_end(r["time"])
+        except (KeyError, ValueError, IndexError):
+            continue
+        v = num(r.get("value"))
+        if v is not None:
+            out[end] = v
+    return out
+
+
+def tradingview():
+    """symbol -> {'currency', 'has_cap'}. Empty if TradingView fails."""
+    try:
+        res = http_json(TRADINGVIEW, {
+            "range": [0, 2000],
+            "columns": ["name", "fundamental_currency_code", "market_cap_basic",
+                        "close", "total_shares_outstanding"],
+        })
+        return {
+            r["d"][0]: {"currency": r["d"][1] or "EGP", "has_cap": bool(r["d"][2]),
+                        "price": r["d"][3], "shares": r["d"][4]}
+            for r in res.get("data", [])
+        }
+    except Exception as e:  # noqa: BLE001 - optional source
+        log("TradingView unavailable (%s); share counts written for all" % e)
+        return {}
+
+
+def figures(symbol, cid, today, tv, prev):
+    """The app's entry for one company, or None if Mubasher has nothing.
+    [prev] is the entry the file has now."""
+    start = today.year - 3
+    try:
+        fin = mubasher(
+            "/companyFinancials/financials/%d" % cid,
+            **{"from": "%d-01-01" % start, "to": "%d-12-31" % today.year,
+               "viewType": "T",            # trailing twelve months, per quarter
+               "amountScaleEnum": "ONE", "periodBasis": "C"})
+    except NoData:
+        return None
+    income = series(fin.get("netIncome"))
+    if not income:
+        return None
+    end = max(income)
+    if (today - end).days > 365 * MAX_AGE_YEARS:
+        return None
+    equity = series(fin.get("totalEquity"))
+    revenue = series(fin.get("operatingIncomeRevenue"))
+    drop = suspect(fin, income[end], equity.get(end), tv)
+    if drop == REJECT:
+        return REJECT
+    if "equity" in drop:
+        equity = {}
+
+    entry = {
+        "currency": tv.get("currency", "EGP"),
+        "periodEnd": end.isoformat(),
+        "periodMonths": 12,
+        "consolidated": True,
+    }
+    if "netIncome" not in drop:
+        entry["netIncome"] = income[end]
+    if end in equity:
+        entry["equity"] = equity[end]
+    if end in revenue:
+        entry["revenue"] = revenue[end]
+
+    # The yearly figures below come from a slow endpoint (6-30 s a call), so
+    # it is only asked for stocks that need a share count: the live feed has
+    # no market cap for them (and none of their other figures either).
+    # The live feed covers dividend yield for the rest.
+    if tv.get("has_cap"):
+        return entry
+    # Yearly figures only change with a new statement: reuse what the last
+    # run found for this period.
+    if (prev and prev.get("source") == SOURCE % symbol
+            and prev.get("periodEnd") == entry["periodEnd"]):
+        for k in ("dividendPerShare", "shares"):
+            if k in prev:
+                entry[k] = prev[k]
+        return entry
+    if time.monotonic() > SLOW_DEADLINE:
+        return entry
+
+    # (The ratios endpoint errors on short ranges, hence ten years.)
+    # Yearly per-share figures: dividend, and the share count when the
+    # live feed can't give one (it is derived from a full year, so a bonus
+    # issue since then would make it stale: the feed's count is better).
+    ratios = {}
+    try:
+        data = mubasher(
+            "/companyFinancials/v2/financials/ratio-and-growth-rates",
+            timeout=60, tries=1, companyId=cid, viewType="A", periodBasis="C", amountScaleEnum="ONE",
+            comparativeAverage="MARKET_AVERAGE", ratioAverageBasis="MEDIAN",
+            periods="All", **{"from": today.year - 10, "to": today.year})
+        for section in data:
+            for row in section.get("values", []):
+                ratios[row.get("name")] = row.get("values") or []
+    except Exception as e:  # noqa: BLE001 - optional figures
+        log("  ratios failed for %s: %s" % (cid, e))
+    years = [int(y) for y in ratios.get("Calendar Year", []) if str(y).isdigit()]
+    by_year = {name: dict(zip(years, (num(v) for v in vals)))
+               for name, vals in ratios.items() if name != "Calendar Year"}
+
+    if years:
+        latest = max(years)
+        dps = by_year.get("Dividend Per Share", {}).get(latest)
+        if dps is not None and dps >= 0:
+            entry["dividendPerShare"] = dps
+        shares = share_count(latest, years, by_year, income, equity)
+        if shares:
+            entry["shares"] = round(shares)
+    return entry
+
+
+REJECT = "reject"
+AGREE = (0.6, 1.6)
+
+
+def suspect(fin, net_income, equity, tv):
+    """Which figures disagree with Mubasher's own P/E and P/B: a set of
+    "netIncome"/"equity", or REJECT for the whole company.
+
+    Mubasher gives no ratios when it can't value the company, typically
+    because the statements are in another currency (e.g. ORAS reports in
+    US dollars). With the live price and share count, each ratio implies a
+    per-share figure to compare ours with:
+      * off by 10x or more: a currency or unit mix-up, reject;
+      * both off by the same factor: Mubasher and the live feed count the
+        shares differently (a bonus issue, say), the figures are fine;
+      * one off: that figure is the odd one out (equity with minority
+        interests, typically), drop it."""
+    pe, pb = num(fin.get("pe_Ratio")), num(fin.get("pb_Ratio"))
+    if pe is None and pb is None:
+        return REJECT
+    price, shares = tv.get("price"), tv.get("shares")
+    if not price or not shares:
+        return set()
+    ratios = {}
+    if pe:
+        ratios["netIncome"] = (net_income / shares) / (price / pe)
+    if pb and equity:
+        ratios["equity"] = (equity / shares) / (price / pb)
+    if any(not 0.1 < r < 10 for r in ratios.values()):
+        return REJECT
+    if len(ratios) == 2:
+        r1, r2 = ratios.values()
+        if 0.8 < r1 / r2 < 1.25:
+            return set()
+    bad = {k for k, r in ratios.items() if not AGREE[0] < r < AGREE[1]}
+    if bad and bad == set(ratios):
+        return REJECT
+    return bad
+
+
+def share_count(latest, years, by_year, income, equity):
+    """Shares = equity / BVPS (or income / EPS) of the latest full year.
+    The larger per-share figure is used: its 2-decimal rounding errs least."""
+    for y in sorted(years, reverse=True):
+        q4 = dt.date(y, 12, 31)
+        options = []
+        bvps = by_year.get("BVPS", {}).get(y)
+        if bvps and q4 in equity:
+            options.append((abs(bvps), equity[q4] / bvps))
+        eps = by_year.get("EPS", {}).get(y)
+        if eps and q4 in income:
+            options.append((abs(eps), income[q4] / eps))
+        options = [o for o in options if o[1] > 0 and o[0] >= 0.05]
+        if options:
+            return max(options)[1]
+    return None
+
+
+def same(a, b):
+    """Equal apart from the date the entry was written."""
+    strip = lambda e: {k: v for k, v in e.items() if k != "reviewedAt"}
+    return strip(a) == strip(b)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", help="comma-separated symbols")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    today = dt.date.today()
+    with open(OUT, encoding="utf-8") as f:
+        current = json.load(f)
+    old = current.get("companies", {})
+
+    ids = {r["symbol"]: r["id"]
+           for r in mubasher("/lookup/companyProfiles", page=0, size=1000)
+           if r.get("symbol")}
+    if args.only:
+        wanted = {s.strip().upper() for s in args.only.split(",")}
+        ids = {s: i for s, i in ids.items() if s in wanted}
+    tv = tradingview()
+
+    done = [0]
+
+    def fetch(item):
+        symbol, cid = item
+        try:
+            result = symbol, figures(symbol, cid, today, tv.get(symbol, {}),
+                                     old.get(symbol)), None
+        except Exception as e:  # noqa: BLE001
+            result = symbol, None, e
+        done[0] += 1
+        if done[0] % 25 == 0:
+            log("... %d/%d" % (done[0], len(ids)))
+        return result
+
+    new = dict(old)
+    ok = failed = changed = 0
+    with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(fetch, sorted(ids.items())))
+    for n, (symbol, entry, error) in enumerate(results, 1):
+        if error is not None:
+            failed += 1
+            log("%3d %-6s failed: %s" % (n, symbol, error))
+            continue
+        ok += 1
+        prev = old.get(symbol)
+        if entry == REJECT:
+            log("%3d %-6s rejected: figures disagree with Mubasher's ratios"
+                % (n, symbol))
+            if prev and prev.get("source") == SOURCE % symbol:
+                del new[symbol]
+                changed += 1
+            continue
+        if entry is None:
+            continue
+        if prev and prev.get("periodEnd", "") > entry["periodEnd"]:
+            continue  # never go back to an older period
+        entry["source"] = SOURCE % symbol
+        entry["reviewedAt"] = today.isoformat()
+        if prev and same(prev, entry):
+            continue
+        new[symbol] = entry
+        changed += 1
+        log("%3d %-6s %s  net income %s" % (n, symbol, entry["periodEnd"],
+                                             entry.get("netIncome")))
+
+    total = ok + failed
+    log("done: %d ok, %d failed, %d changed" % (ok, failed, changed))
+    if total and ok / total < MIN_SUCCESS:
+        log("too many failures: nothing written")
+        return 1
+    if not changed:
+        log("no changes")
+        return 0
+    if args.dry_run:
+        return 0
+    out = {"version": current.get("version", 1),
+           "updated": today.isoformat(),
+           "companies": dict(sorted(new.items()))}
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
