@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -165,14 +165,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -78968624.0,
-      "equity": 583630056,
+      "equity": 583630242,
       "revenue": 1976133587.0,
       "netIncomeYearAgo": 27421994.0,
       "revenueYearAgo": 1702351364.0,
       "totalDebt": 133440366.0,
       "yearlyChecked": "2025-12-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/AJWA",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ALCN": {
       "currency": "EGP",
@@ -282,16 +282,16 @@
     },
     "ARAB": {
       "currency": "EGP",
-      "periodEnd": "2026-03-31",
+      "periodEnd": "2026-06-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 164933936.0,
-      "equity": 2270278724.0,
-      "revenue": 1503497574.0,
-      "netIncomeYearAgo": 99778312.0,
-      "revenueYearAgo": 1693388339.0,
+      "netIncome": 142873387.0,
+      "equity": 3262583572.0,
+      "revenue": 1262443198.0,
+      "netIncomeYearAgo": 176558731.0,
+      "revenueYearAgo": 1998603811.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ARAB",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ARCC": {
       "currency": "EGP",
@@ -303,10 +303,8 @@
       "revenue": 13388175438.0,
       "netIncomeYearAgo": 3021085717.0,
       "revenueYearAgo": 11144590881.0,
-      "totalDebt": 1135108658.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ARCC",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "AREH": {
       "currency": "EGP",
@@ -328,16 +326,16 @@
     },
     "ASPI": {
       "currency": "EGP",
-      "periodEnd": "2026-06-30",
+      "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 114407862.0,
-      "equity": 741107918.0,
-      "revenue": 920711022.0,
-      "netIncomeYearAgo": 88338963.0,
-      "revenueYearAgo": 719104741.0,
+      "netIncome": 165111908.0,
+      "equity": 1219559986.0,
+      "revenue": 1010381919.0,
+      "netIncomeYearAgo": 70606636.0,
+      "revenueYearAgo": 747313835.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ASPI",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ATLC": {
       "currency": "EGP",
@@ -466,14 +464,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 220763000.0,
-      "equity": -6049302338,
+      "equity": -6049305532,
       "revenue": 167842824000.0,
       "netIncomeYearAgo": -756094000.0,
       "revenueYearAgo": 135418773000.0,
       "totalDebt": 74575904000.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CCAP",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "CCRS": {
       "currency": "EGP",
@@ -683,12 +681,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 172655467.0,
-      "equity": 728306308,
+      "equity": 728305209,
       "revenue": 555739353.0,
       "netIncomeYearAgo": 11879120.0,
       "revenueYearAgo": 255837866.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/DAPH",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "DOMT": {
       "currency": "EGP",
@@ -919,10 +917,8 @@
       "revenue": 8801857931.0,
       "netIncomeYearAgo": 552658365.0,
       "revenueYearAgo": 11690184281.0,
-      "totalDebt": 11327462481.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ELEC",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ELKA": {
       "currency": "EGP",
@@ -1154,14 +1150,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -302756557.0,
-      "equity": 4054605069,
+      "equity": 4054588699,
       "revenue": 13926634282.0,
       "netIncomeYearAgo": 652599520.0,
       "revenueYearAgo": 16872671774.0,
       "totalDebt": 13785218585.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/GDWA",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "GGCC": {
       "currency": "EGP",
@@ -1344,12 +1340,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 6872598.0,
-      "equity": 145582427,
+      "equity": 145582532,
       "revenue": 13823142.0,
       "netIncomeYearAgo": 14551475.0,
       "revenueYearAgo": 11776970.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ICID",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ICLE": {
       "currency": "EGP",
@@ -1444,13 +1440,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 528545820.0,
-      "equity": 412018045,
+      "equity": 1082265104.0,
       "revenue": 1050524230.0,
       "netIncomeYearAgo": 754727431.0,
       "revenueYearAgo": 1482816246.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ISMQ",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "ISPH": {
       "currency": "EGP",
@@ -1577,12 +1573,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 41343802.0,
-      "equity": 202860496,
+      "equity": 202860377,
       "revenue": 948438536.0,
       "netIncomeYearAgo": 7171325.0,
       "revenueYearAgo": 512424310.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MBEG",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "MBSC": {
       "currency": "EGP",
@@ -1603,12 +1599,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 2554355767.0,
-      "equity": 4260492760,
+      "equity": 4260486459,
       "revenue": 10663980094.0,
       "netIncomeYearAgo": 1514026015.0,
       "revenueYearAgo": 8518660011.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MCQE",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "MENA": {
       "currency": "EGP",
@@ -1730,16 +1726,16 @@
     },
     "MOIL": {
       "currency": "EGP",
-      "periodEnd": "2026-06-30",
+      "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 94062933.0,
-      "equity": 307776557.0,
-      "revenue": 263927602.0,
-      "netIncomeYearAgo": 26690090.0,
-      "revenueYearAgo": 227588378.0,
+      "netIncome": 94012339.0,
+      "equity": 332127135.0,
+      "revenue": 273626259.0,
+      "netIncomeYearAgo": 38239737.0,
+      "revenueYearAgo": 241100793.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MOIL",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "MOIN": {
       "currency": "EGP",
@@ -1831,13 +1827,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 273128888.0,
-      "equity": 2411351616,
+      "equity": 2411352870,
       "revenue": 7451398633.0,
       "shares": 212224115,
       "totalDebt": 2858092803.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAPR",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "NARE": {
       "currency": "EGP",
@@ -2099,12 +2095,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 605380186.0,
-      "equity": 6900918464,
+      "equity": 6900889589,
       "revenue": 6825052362.0,
       "netIncomeYearAgo": 96583620.0,
       "revenueYearAgo": 5825813236.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/PRDC",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "PRMH": {
       "currency": "EGP",
@@ -2180,12 +2176,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 30265087.0,
-      "equity": 151672022,
+      "equity": 151672134,
       "revenue": 241863114.0,
       "netIncomeYearAgo": -42087796.0,
       "revenueYearAgo": 192712565.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ROTO",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "RREI": {
       "currency": "EGP",
@@ -2430,12 +2426,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 15632788421.0,
-      "equity": 100444810906,
+      "equity": 100444829458,
       "revenue": 71731721581.0,
       "netIncomeYearAgo": 14845695700.0,
       "revenueYearAgo": 53028799295.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/TMGH",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "TWSA": {
       "currency": "EGP",
@@ -2601,9 +2597,8 @@
       "revenue": 3086271000.0,
       "netIncomeYearAgo": 443666000.0,
       "revenueYearAgo": 2767160000.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/WCDF",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-11"
     },
     "WKOL": {
       "currency": "EGP",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "source": "https://english.mubasher.info/markets/EGX/indices",
   "indices": {
     "EGX100": [
@@ -39,6 +39,7 @@
       "EGTS",
       "EHDR",
       "ELEC",
+      "ELKA",
       "ELSH",
       "EMFD",
       "ENGC",
@@ -162,6 +163,7 @@
       "EGTS",
       "EHDR",
       "ELEC",
+      "ELKA",
       "ELSH",
       "ENGC",
       "EXPA",
