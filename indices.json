@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "https://english.mubasher.info/markets/EGX/indices",
   "indices": {
     "EGX100": [
@@ -40,10 +40,8 @@
       "EHDR",
       "ELEC",
       "ELKA",
-      "ELSH",
       "EMFD",
       "ENGC",
-      "ETEL",
       "ETRS",
       "EXPA",
       "FWRY",
@@ -99,7 +97,6 @@
       "TAQA",
       "TMGH",
       "UEGC",
-      "UNIP",
       "VALU",
       "VLMR",
       "VLMRA",
@@ -120,7 +117,6 @@
       "EFIH",
       "EGAL",
       "EMFD",
-      "ETEL",
       "FWRY",
       "GBCO",
       "HELI",
@@ -164,7 +160,6 @@
       "EHDR",
       "ELEC",
       "ELKA",
-      "ELSH",
       "ENGC",
       "EXPA",
       "FAITA",
@@ -206,7 +201,6 @@
       "SWDY",
       "TAQA",
       "UEGC",
-      "UNIP",
       "VALU",
       "ZEOT",
       "ZMID"
@@ -222,7 +216,6 @@
       "EFIH",
       "EGAL",
       "EGAS",
-      "ETEL",
       "ETRS",
       "FAIT",
       "FAITA",
