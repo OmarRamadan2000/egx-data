@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -1812,13 +1812,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -10636561.0,
-      "equity": 99800189,
+      "equity": 99798828,
       "revenue": 9562951.0,
       "netIncomeYearAgo": -45701365.0,
       "revenueYearAgo": 7550639.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAHO",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-13"
     },
     "NAPR": {
       "currency": "EGP",
