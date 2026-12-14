@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -1483,8 +1483,9 @@
       "revenue": 493818172.0,
       "netIncomeYearAgo": 25737626.0,
       "revenueYearAgo": 1101510001.0,
+      "yearlyChecked": "2026-03-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/KABO",
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-14"
     },
     "KWIN": {
       "currency": "EGP",
