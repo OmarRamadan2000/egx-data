@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -31,16 +31,16 @@
     },
     "ACAMD": {
       "currency": "EGP",
-      "periodEnd": "2026-06-30",
+      "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 172939172.0,
-      "equity": 39910749.0,
-      "revenue": 331818316.0,
-      "netIncomeYearAgo": -3045041.0,
-      "revenueYearAgo": 1387790.0,
+      "netIncome": 233069725.0,
+      "equity": -21184440.0,
+      "revenue": 331473300.0,
+      "netIncomeYearAgo": 5415590.0,
+      "revenueYearAgo": 1383927.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ACAMD",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-16"
     },
     "ACAP": {
       "currency": "EGP",
@@ -165,14 +165,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -78968624.0,
-      "equity": 583629907,
+      "equity": 583630208,
       "revenue": 1976133587.0,
       "netIncomeYearAgo": 27421994.0,
       "revenueYearAgo": 1702351364.0,
       "totalDebt": 133440366.0,
       "yearlyChecked": "2025-12-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/AJWA",
-      "reviewedAt": "2026-12-15"
+      "reviewedAt": "2026-12-16"
     },
     "ALCN": {
       "currency": "EGP",
@@ -780,10 +780,8 @@
       "revenue": 2999696442.0,
       "netIncomeYearAgo": -84526551.0,
       "revenueYearAgo": 2853765227.0,
-      "totalDebt": 179532381.0,
-      "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ECAP",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-16"
     },
     "EDFM": {
       "currency": "EGP",
@@ -1319,8 +1317,10 @@
       "revenue": 322030088.0,
       "netIncomeYearAgo": 28805551.0,
       "revenueYearAgo": 240635435.0,
+      "totalDebt": 49592254.0,
+      "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/IBCT",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-16"
     },
     "ICFC": {
       "currency": "EGP",
@@ -1444,9 +1444,8 @@
       "revenue": 1050524230.0,
       "netIncomeYearAgo": 754727431.0,
       "revenueYearAgo": 1482816246.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ISMQ",
-      "reviewedAt": "2026-12-11"
+      "reviewedAt": "2026-12-16"
     },
     "ISPH": {
       "currency": "EGP",
@@ -1483,9 +1482,8 @@
       "revenue": 493818172.0,
       "netIncomeYearAgo": 25737626.0,
       "revenueYearAgo": 1101510001.0,
-      "yearlyChecked": "2026-03-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/KABO",
-      "reviewedAt": "2026-12-14"
+      "reviewedAt": "2026-12-16"
     },
     "KWIN": {
       "currency": "EGP",
@@ -2060,10 +2058,8 @@
       "revenue": 3300198414.0,
       "netIncomeYearAgo": 870420581.0,
       "revenueYearAgo": 2617447090.0,
-      "totalDebt": 55320573.0,
-      "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/PHTV",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-16"
     },
     "POUL": {
       "currency": "EGP",

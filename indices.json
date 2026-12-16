@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "source": "https://english.mubasher.info/markets/EGX/indices",
   "indices": {
     "EGX100": [
@@ -228,6 +228,7 @@
       "FAITA",
       "GOUR",
       "ICFC",
+      "IFAP",
       "ISPH",
       "JUFO",
       "LCSW",
