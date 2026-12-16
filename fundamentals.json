@@ -39,6 +39,7 @@
       "revenue": 331473300.0,
       "netIncomeYearAgo": 5415590.0,
       "revenueYearAgo": 1383927.0,
+      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ACAMD",
       "reviewedAt": "2026-12-16"
     },
@@ -1317,8 +1318,6 @@
       "revenue": 322030088.0,
       "netIncomeYearAgo": 28805551.0,
       "revenueYearAgo": 240635435.0,
-      "totalDebt": 49592254.0,
-      "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/IBCT",
       "reviewedAt": "2026-12-16"
     },
