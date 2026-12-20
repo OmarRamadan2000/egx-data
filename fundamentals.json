@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -463,14 +463,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 220763000.0,
-      "equity": -6049314217,
+      "equity": -6049300326,
       "revenue": 167842824000.0,
       "netIncomeYearAgo": -756094000.0,
       "revenueYearAgo": 135418773000.0,
       "totalDebt": 74575904000.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CCAP",
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-20"
     },
     "CCRS": {
       "currency": "EGP",
@@ -1565,12 +1565,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 41343802.0,
-      "equity": 202860360,
+      "equity": 202860560,
       "revenue": 948438536.0,
       "netIncomeYearAgo": 7171325.0,
       "revenueYearAgo": 512424310.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MBEG",
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-20"
     },
     "MBSC": {
       "currency": "EGP",
@@ -1805,13 +1805,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -10636561.0,
-      "equity": 99798828,
+      "equity": 99799310,
       "revenue": 9562951.0,
       "netIncomeYearAgo": -45701365.0,
       "revenueYearAgo": 7550639.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAHO",
-      "reviewedAt": "2026-12-13"
+      "reviewedAt": "2026-12-20"
     },
     "NAPR": {
       "currency": "EGP",
@@ -1819,13 +1819,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 273128888.0,
-      "equity": 2411356731,
+      "equity": 2411351701,
       "revenue": 7451398633.0,
       "shares": 212224115,
       "totalDebt": 2858092803.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAPR",
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-20"
     },
     "NARE": {
       "currency": "EGP",
