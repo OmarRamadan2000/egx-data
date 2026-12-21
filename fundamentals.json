@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -517,10 +517,8 @@
       "revenue": 173840123.0,
       "netIncomeYearAgo": 18068334.0,
       "revenueYearAgo": 105680457.0,
-      "totalDebt": 127852933.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CFGH",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-21"
     },
     "CICH": {
       "currency": "EGP",
@@ -693,13 +691,11 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 291962506.0,
-      "revenue": 10520554894.0,
       "netIncomeYearAgo": 274782994.0,
-      "revenueYearAgo": 9134933928.0,
       "totalDebt": 2476698952.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/DOMT",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-21"
     },
     "DSCW": {
       "currency": "EGP",
@@ -1082,10 +1078,8 @@
       "revenue": 3313562595.0,
       "netIncomeYearAgo": 2018121636.0,
       "revenueYearAgo": 7672650112.0,
-      "totalDebt": 3971218963.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/FERC",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-21"
     },
     "FNAR": {
       "currency": "EGP",
@@ -1144,14 +1138,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -302756557.0,
-      "equity": 4054618364,
+      "equity": 4054616378,
       "revenue": 13926634282.0,
       "netIncomeYearAgo": 652599520.0,
       "revenueYearAgo": 16872671774.0,
       "totalDebt": 13785218585.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/GDWA",
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21"
     },
     "GGCC": {
       "currency": "EGP",
