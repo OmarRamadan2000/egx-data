@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -99,16 +99,16 @@
     },
     "ADPC": {
       "currency": "EGP",
-      "periodEnd": "2026-06-30",
+      "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": -262751669.0,
-      "equity": 592868403.0,
-      "revenue": 2537971491.0,
-      "netIncomeYearAgo": -144796989.0,
-      "revenueYearAgo": 2884668881.0,
+      "netIncome": -246640507.0,
+      "equity": 547371641.0,
+      "revenue": 2822608323.0,
+      "netIncomeYearAgo": -244287695.0,
+      "revenueYearAgo": 2795413586.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ADPC",
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-22"
     },
     "ADRI": {
       "currency": "EGP",
@@ -1219,13 +1219,11 @@
       "consolidated": true,
       "netIncome": 25534891.0,
       "equity": 659044782.0,
-      "revenue": 91569614.0,
       "netIncomeYearAgo": 895376.0,
-      "revenueYearAgo": 93630280.0,
       "totalDebt": 480522848.0,
       "yearlyChecked": "2026-03-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/GPPL",
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-22"
     },
     "GRCA": {
       "currency": "EGP",
@@ -1328,12 +1326,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 6872598.0,
-      "equity": 145582474,
+      "equity": 145582470,
       "revenue": 13823142.0,
       "netIncomeYearAgo": 14551475.0,
       "revenueYearAgo": 11776970.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ICID",
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-22"
     },
     "ICLE": {
       "currency": "EGP",
@@ -1559,12 +1557,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 41343802.0,
-      "equity": 202860560,
+      "equity": 202860496,
       "revenue": 948438536.0,
       "netIncomeYearAgo": 7171325.0,
       "revenueYearAgo": 512424310.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MBEG",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-22"
     },
     "MBSC": {
       "currency": "EGP",
@@ -1813,13 +1811,13 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 273128888.0,
-      "equity": 2411351701,
+      "equity": 2411351826,
       "revenue": 7451398633.0,
       "shares": 212224115,
       "totalDebt": 2858092803.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAPR",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-22"
     },
     "NARE": {
       "currency": "EGP",
@@ -2081,12 +2079,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 605380186.0,
-      "equity": 6900918380,
+      "equity": 6900928187,
       "revenue": 6825052362.0,
       "netIncomeYearAgo": 96583620.0,
       "revenueYearAgo": 5825813236.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/PRDC",
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-22"
     },
     "PRMH": {
       "currency": "EGP",
