@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -463,14 +463,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 220763000.0,
-      "equity": -6049300326,
+      "equity": -6049309643,
       "revenue": 167842824000.0,
       "netIncomeYearAgo": -756094000.0,
       "revenueYearAgo": 135418773000.0,
       "totalDebt": 74575904000.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CCAP",
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-23"
     },
     "CCRS": {
       "currency": "EGP",
@@ -1464,12 +1464,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 140037299.0,
-      "equity": 708741461,
+      "equity": 708741430,
       "revenue": 493818172.0,
       "netIncomeYearAgo": 25737626.0,
       "revenueYearAgo": 1101510001.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/KABO",
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-23"
     },
     "KWIN": {
       "currency": "EGP",
@@ -2160,12 +2160,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 30265087.0,
-      "equity": 151671983,
+      "equity": 151671935,
       "revenue": 241863114.0,
       "netIncomeYearAgo": -42087796.0,
       "revenueYearAgo": 192712565.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ROTO",
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-23"
     },
     "RREI": {
       "currency": "EGP",
