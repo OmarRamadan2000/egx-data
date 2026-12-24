@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -463,14 +463,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 220763000.0,
-      "equity": -6049309643,
+      "equity": -6049296367,
       "revenue": 167842824000.0,
       "netIncomeYearAgo": -756094000.0,
       "revenueYearAgo": 135418773000.0,
       "totalDebt": 74575904000.0,
       "yearlyChecked": "2026-06-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CCAP",
-      "reviewedAt": "2026-12-23"
+      "reviewedAt": "2026-12-24"
     },
     "CCRS": {
       "currency": "EGP",
@@ -530,9 +530,8 @@
       "revenue": 5029519263.0,
       "netIncomeYearAgo": 1827458560.0,
       "revenueYearAgo": 4169589978.0,
-      "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/CICH",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-24"
     },
     "CIEB": {
       "currency": "EGP",
