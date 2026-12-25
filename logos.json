@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-25",
   "source": "https://english.mubasher.info/markets/EGX/stocks",
   "logos": {
     "AALR": "https://resources-community.mubasher.info/static-resources/company/626.png",
@@ -217,6 +217,7 @@
     "NIRE": "https://resources-community.mubasher.info/static-resources/company/1362.png",
     "NMIN": "https://resources-community.mubasher.info/static-resources/company/51840.png",
     "OBRI": "https://resources-community.mubasher.info/static-resources/company/965.png",
+    "OCAP": "https://resources-community.mubasher.info/static-resources/company/323725.png",
     "OCDI": "https://resources-community.mubasher.info/static-resources/company/51.png",
     "OCPH": "https://resources-community.mubasher.info/static-resources/company/761.png",
     "ODHN": "https://resources-community.mubasher.info/static-resources/company/1092.png",
