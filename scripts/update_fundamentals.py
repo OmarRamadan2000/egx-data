@@ -57,9 +57,9 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def http_json(url, data=None, tries=3, timeout=30):
+def http_json(url, data=None, tries=3, timeout=30, headers=None):
     body = json.dumps(data).encode() if data is not None else None
-    headers = dict(HEADERS)
+    headers = dict(headers or HEADERS)
     if body is not None:
         headers["Content-Type"] = "application/json"
     for attempt in range(tries):

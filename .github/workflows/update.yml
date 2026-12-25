@@ -41,18 +41,23 @@ jobs:
         continue-on-error: true
         run: python3 scripts/update_logos.py
 
+      - name: Fetch Arabic company names from Mubasher
+        id: names
+        continue-on-error: true
+        run: python3 scripts/update_names.py
+
       - name: Commit if anything changed
         run: |
-          if git diff --quiet -- fundamentals.json indices.json logos.json; then
+          if git diff --quiet -- fundamentals.json indices.json logos.json names.json; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fundamentals.json indices.json logos.json
+          git add fundamentals.json indices.json logos.json names.json
           git commit -m "Update data from Mubasher ($(date -u +%F))"
           git push
 
-      - name: Report index members or logos failure
-        if: steps.indices.outcome == 'failure' || steps.logos.outcome == 'failure'
+      - name: Report index members, logos or names failure
+        if: steps.indices.outcome == 'failure' || steps.logos.outcome == 'failure' || steps.names.outcome == 'failure'
         run: exit 1
