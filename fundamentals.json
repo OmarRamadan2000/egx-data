@@ -67,6 +67,7 @@
       "revenue": 3019412231.0,
       "netIncomeYearAgo": 469551964.0,
       "revenueYearAgo": 3768234833.0,
+      "yearlyChecked": "2025-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/ACGC",
       "reviewedAt": "2026-12-26"
     },
@@ -718,12 +719,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 172655467.0,
-      "equity": 728307335,
+      "equity": 728307227,
       "revenue": 555739353.0,
       "netIncomeYearAgo": 11879120.0,
       "revenueYearAgo": 255837866.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/DAPH",
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-26"
     },
     "DEIN": {
       "currency": "EGP",
@@ -1148,7 +1149,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2026-12-08",
+      "reviewedAt": "2026-12-26",
       "shares": 637845000
     },
     "FAITA": {
@@ -1161,7 +1162,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2026-12-08",
+      "reviewedAt": "2026-12-26",
       "shares": 637845000
     },
     "FERC": {
@@ -1268,8 +1269,9 @@
       "revenueYearAgo": 90058426.0,
       "totalDebt": 251254909.0,
       "yearlyChecked": "2026-09-30",
+      "shares": 1384500000,
       "source": "https://english.mubasher.info/markets/EGX/stocks/GGRN",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-26"
     },
     "GIHD": {
       "currency": "EGP",
@@ -1315,11 +1317,12 @@
       "consolidated": true,
       "netIncome": 25534891.0,
       "equity": 659044782.0,
+      "shares": 577591000,
       "netIncomeYearAgo": 895376.0,
       "totalDebt": 480522848.0,
       "yearlyChecked": "2026-03-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/GPPL",
-      "reviewedAt": "2026-12-22"
+      "reviewedAt": "2026-12-26"
     },
     "GRCA": {
       "currency": "EGP",
@@ -1950,11 +1953,12 @@
       "netIncome": -10636561.0,
       "equity": 99799711,
       "revenue": 9562951.0,
+      "shares": 349065000,
       "netIncomeYearAgo": -45701365.0,
       "revenueYearAgo": 7550639.0,
       "yearlyChecked": "2026-09-30",
       "source": "https://english.mubasher.info/markets/EGX/stocks/NAHO",
-      "reviewedAt": "2026-12-25"
+      "reviewedAt": "2026-12-26"
     },
     "NAPR": {
       "currency": "EGP",
@@ -2004,10 +2008,11 @@
       "netIncome": 11703907.0,
       "equity": 65068123.0,
       "revenue": 32152422.0,
+      "shares": 5000000,
       "netIncomeYearAgo": 7714687.0,
       "revenueYearAgo": 24786714.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/NDRL",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-26"
     },
     "NEDA": {
       "currency": "EGP",
@@ -2500,9 +2505,10 @@
       "consolidated": true,
       "netIncome": 987532.0,
       "equity": 53811809.0,
+      "shares": 84138000,
       "netIncomeYearAgo": -12228252.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/SPHT",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-26"
     },
     "SPIN": {
       "currency": "EGP",
