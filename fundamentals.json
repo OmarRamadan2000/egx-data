@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -2429,8 +2429,9 @@
       "dividendPerShare": 0.07,
       "totalDebt": 10902415.0,
       "yearlyChecked": "2026-06-30",
+      "shares": 108700000,
       "source": "https://english.mubasher.info/markets/EGX/stocks/TWSA",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-26"
     },
     "TYCN": {
       "currency": "EGP",

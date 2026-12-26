@@ -215,6 +215,18 @@ def figures(symbol, cid, today, tv, prev):
     needs_shares = not tv.get("has_cap")
     if not needs_shares and tv.get("has_debt"):
         return entry
+    # When the yearly figures give no share count (the endpoint fails for
+    # some fiscal-year companies, e.g. TWSA), fall back on Mubasher's live
+    # P/E and P/B.
+    fallback = (shares_from_ratios(fin, income[end], equity.get(end),
+                                   tv.get("price"))
+                if needs_shares else None)
+
+    def done(entry):
+        if fallback and "shares" not in entry:
+            entry["shares"] = fallback
+        return entry
+
     # Yearly figures only change with a new statement: reuse what the last
     # run found for this period.
     if (prev and prev.get("source") == SOURCE % symbol
@@ -222,9 +234,9 @@ def figures(symbol, cid, today, tv, prev):
         for k in ("dividendPerShare", "shares", "totalDebt", "yearlyChecked"):
             if k in prev:
                 entry[k] = prev[k]
-        return entry
+        return done(entry)
     if time.monotonic() > SLOW_DEADLINE:
-        return entry
+        return done(entry)
 
     # (The ratios endpoint errors on short ranges, hence ten years.)
     # Yearly per-share figures: dividend, and the share count when the
@@ -266,7 +278,7 @@ def figures(symbol, cid, today, tv, prev):
         # Marks the yearly figures as looked up for this period, so later
         # runs reuse them (or their absence) instead of asking again.
         entry["yearlyChecked"] = entry["periodEnd"]
-    return entry
+    return done(entry)
 
 
 def year_before(d):
@@ -316,6 +328,21 @@ def suspect(fin, net_income, equity, tv):
     if r_equity is not None and not AGREE[0] < r_equity < AGREE[1]:
         bad.add("equity")
     return bad
+
+
+def shares_from_ratios(fin, income, equity, price):
+    """Shares from Mubasher's live P/E and P/B at today's price: income /
+    (price / P/E), and equity / (price / P/B). Used only when the two agree
+    within 10% (they don't when the equity includes minority interests or
+    the ratios are for another period), and rounded to the nearest 100k
+    since the ratios may be a day older than the price."""
+    pe, pb = num(fin.get("pe_Ratio")), num(fin.get("pb_Ratio"))
+    if not (pe and pb and price and income and equity) or pe <= 0 or pb <= 0:
+        return None
+    by_income, by_equity = income * pe / price, equity * pb / price
+    if by_income <= 0 or abs(by_income / by_equity - 1) > 0.1:
+        return None
+    return int(round((by_income + by_equity) / 2, -5))
 
 
 def share_count(latest, years, by_year, income, equity):
