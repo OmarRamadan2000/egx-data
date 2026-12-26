@@ -136,17 +136,23 @@ def series(rows):
 
 
 def tradingview():
-    """symbol -> {'currency', 'has_cap'}. Empty if TradingView fails."""
+    """symbol -> {'currency' (of the statements), 'trading' (currency),
+    'has_cap', 'price', 'shares', 'has_debt', 'eps'}. Empty if TradingView
+    fails. Its EPS is only used to check Mubasher's units, never published."""
     try:
         res = http_json(TRADINGVIEW, {
             "range": [0, 2000],
             "columns": ["name", "fundamental_currency_code", "market_cap_basic",
-                        "close", "total_shares_outstanding", "debt_to_equity"],
+                        "close", "total_shares_outstanding", "debt_to_equity",
+                        "currency", "earnings_per_share_basic_ttm",
+                        "earnings_per_share_basic_fy"],
         })
         return {
             r["d"][0]: {"currency": r["d"][1] or "EGP", "has_cap": bool(r["d"][2]),
                         "price": r["d"][3], "shares": r["d"][4],
-                        "has_debt": r["d"][5] is not None}
+                        "has_debt": r["d"][5] is not None,
+                        "trading": r["d"][6] or "EGP",
+                        "eps": r["d"][7] if r["d"][7] is not None else r["d"][8]}
             for r in res.get("data", [])
         }
     except Exception as e:  # noqa: BLE001 - optional source
@@ -154,7 +160,19 @@ def tradingview():
         return {}
 
 
-def figures(symbol, cid, today, tv, prev):
+def usd_egp():
+    """Egyptian pounds per US dollar, or None when TradingView fails."""
+    try:
+        res = http_json("https://scanner.tradingview.com/forex/scan", {
+            "symbols": {"tickers": ["FX_IDC:USDEGP"]}, "columns": ["close"]})
+        rate = res["data"][0]["d"][0]
+        return rate if rate and 10 < rate < 500 else None
+    except Exception as e:  # noqa: BLE001 - optional source
+        log("USD/EGP rate unavailable (%s)" % e)
+        return None
+
+
+def figures(symbol, cid, today, tv, prev, fx=None):
     """The app's entry for one company, or None if Mubasher has nothing.
     [prev] is the entry the file has now."""
     start = today.year - 3
@@ -174,9 +192,16 @@ def figures(symbol, cid, today, tv, prev):
         return None
     equity = series(fin.get("totalEquity"))
     revenue = series(fin.get("operatingIncomeRevenue"))
-    drop = suspect(fin, income[end], equity.get(end), tv)
+    drop = suspect(fin, income[end], equity.get(end), tv, fx)
     if drop == REJECT:
         return REJECT
+    # Statements in US dollars (ORAS, VLMR): published in pounds, like the
+    # rest, so the app can compare them with the price.
+    scale = fx if "usd" in drop else 1
+    if scale != 1:
+        income = {k: v * scale for k, v in income.items()}
+        equity = {k: v * scale for k, v in equity.items()}
+        revenue = {k: v * scale for k, v in revenue.items()}
     parent_equity = None
     if "equity" in drop:
         # The total includes minority interests: no good for BVPS or the
@@ -188,7 +213,7 @@ def figures(symbol, cid, today, tv, prev):
             parent_equity = round(income[end] * pe / pb)
 
     entry = {
-        "currency": tv.get("currency", "EGP"),
+        "currency": "EGP" if scale != 1 else tv.get("currency", "EGP"),
         "periodEnd": end.isoformat(),
         "periodMonths": 12,
         "consolidated": True,
@@ -201,6 +226,13 @@ def figures(symbol, cid, today, tv, prev):
         entry["equity"] = parent_equity
     if end in revenue:
         entry["revenue"] = revenue[end]
+    if scale != 1:
+        entry["convertedFromUsd"] = fx
+    # Traded in another currency than it reports in (EGBE, TRTO trade in
+    # US dollars): the app can't turn the market cap into a share count.
+    if (tv.get("trading", entry["currency"]) != entry["currency"]
+            and tv.get("shares")):
+        entry["shares"] = round(tv["shares"])
     # The same trailing twelve months a year earlier, for growth.
     ago = year_before(end)
     if "netIncome" in entry and ago in income:
@@ -265,12 +297,13 @@ def figures(symbol, cid, today, tv, prev):
         if needs_shares:
             dps = by_year.get("Dividend Per Share", {}).get(latest)
             if dps is not None and dps >= 0:
-                entry["dividendPerShare"] = dps
+                entry["dividendPerShare"] = dps * scale
             shares = share_count(latest, years, by_year, income, equity)
             if shares:
                 entry["shares"] = round(shares)
         # Year-end borrowings; the app divides them by the latest equity.
         debt = by_year.get("Total Debt", {}).get(latest)
+        debt = debt * scale if debt is not None else None
         if (debt is not None and debt >= 0
                 and (today - dt.date(latest, 12, 31)).days <= 365 * MAX_AGE_YEARS):
             entry["totalDebt"] = debt
@@ -287,33 +320,48 @@ def year_before(d):
 
 
 REJECT = "reject"
+# Our symbol -> Mubasher's, where they differ.
+RENAMED = {"AIH": "AIHC"}
+# A second listing of a company's shares -> the company's main symbol.
+SHARE_CLASSES = {"FAITA": "FAIT", "VLMRA": "VLMR"}
 AGREE = (0.6, 1.6)
+# Net income per share against the feed's EPS: outside this, a unit mix-up.
+UNITS = (1 / 25, 50)
 
 
-def suspect(fin, net_income, equity, tv):
-    """Which figures disagree with Mubasher's own P/E and P/B: a set of
-    "equity", or REJECT for the whole company.
+def suspect(fin, net_income, equity, tv, fx=None):
+    """Which figures look wrong: a set that may hold "equity" (drop it) and
+    "usd" (the statements are in US dollars), or REJECT for the company.
 
-    * No ratios at all: Mubasher can't value the company, typically because
-      the statements are in another currency (ORAS reports in US dollars).
     * Equity / net income must equal P/E / P/B (the price cancels out).
       When it doesn't, the total equity holds minority interests that the
       per-share book value leaves out (NAPR, TMGH), so it is dropped rather
       than give a wrong P/B and ROE.
-    * With the live price and share count, the per-share figures the
-      ratios imply are compared with ours: 10x or more off is a currency or
-      unit mix-up; both off by one factor is only a different share count
-      (the app uses the live one); net income alone far off means Mubasher
-      contradicts itself."""
+    * Units, against the live feed's EPS (used only for this check: the
+      published earnings are Mubasher's, however much the two disagree,
+      as for DAPH or OFH): about the USD/EGP rate off means statements in
+      dollars (ORAS, EGSA, SAIB); within [UNITS] is the same currency and
+      unit; anything further (1000x) is a unit mix-up.
+    * Without the feed's EPS, Mubasher's own P/E and P/B at the live price
+      and share count: none at all means Mubasher can't value it either."""
     pe, pb = num(fin.get("pe_Ratio")), num(fin.get("pb_Ratio"))
-    if pe is None and pb is None:
-        return REJECT
     bad = set()
     if pe and pb and equity and net_income:
         if not 0.8 < (equity / net_income) / (pe / pb) < 1.25:
             bad.add("equity")
-    price, shares = tv.get("price"), tv.get("shares")
-    if not price or not shares:
+    shares, feed_eps = tv.get("shares"), tv.get("eps")
+    if shares and feed_eps and net_income:
+        r = abs(net_income / shares) / abs(feed_eps)
+        if fx and tv.get("currency", "EGP") == "EGP" and 0.5 < r * fx < 2:
+            return bad | {"usd"}
+        if UNITS[0] < r < UNITS[1]:
+            return bad
+        return REJECT
+
+    if pe is None and pb is None:
+        return REJECT
+    price = tv.get("price")
+    if not price or not shares or tv.get("trading") != tv.get("currency"):
         return bad
     r_income = (net_income / shares) / (price / pe) if pe else None
     r_equity = ((equity / shares) / (price / pb)
@@ -402,10 +450,14 @@ def main():
     ids = {r["symbol"]: r["id"]
            for r in mubasher("/lookup/companyProfiles", page=0, size=1000)
            if r.get("symbol")}
+    for ours, theirs in RENAMED.items():
+        if theirs in ids and ours not in ids:
+            ids[ours] = ids.pop(theirs)
     if args.only:
         wanted = {s.strip().upper() for s in args.only.split(",")}
         ids = {s: i for s, i in ids.items() if s in wanted}
     tv = tradingview()
+    fx = usd_egp()
 
     done = [0]
 
@@ -413,7 +465,7 @@ def main():
         symbol, cid = item
         try:
             result = symbol, figures(symbol, cid, today, tv.get(symbol, {}),
-                                     old.get(symbol)), None
+                                     old.get(symbol), fx), None
         except Exception as e:  # noqa: BLE001
             result = symbol, None, e
         done[0] += 1
@@ -451,6 +503,25 @@ def main():
         changed += 1
         log("%3d %-6s %s  net income %s" % (n, symbol, entry["periodEnd"],
                                              entry.get("netIncome")))
+
+    # A second share class has its company's figures. Earnings per share
+    # are over both classes' shares: TradingView gives each class's own
+    # count (FAIT 226M + FAITA 412M) or, when they match, the company's
+    # (VLMR, VLMRA 831M each).
+    for line, company in SHARE_CLASSES.items():
+        if company not in new or (args.only and line not in wanted):
+            continue
+        counts = {tv.get(s, {}).get("shares") for s in (line, company)}
+        if None in counts or 0 in counts:
+            continue
+        total = round(counts.pop() if len(counts) == 1 else sum(counts))
+        for symbol, base in ((company, new[company]), (line, new[company])):
+            entry = dict(base, shares=total)
+            if old.get(symbol) != entry:
+                new[symbol] = entry
+                changed += 1
+                log("    %-6s %s shares over both classes"
+                    % (symbol, format(total, ",")))
 
     total = ok + failed
     log("done: %d ok, %d failed, %d changed" % (ok, failed, changed))
