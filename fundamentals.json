@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -178,14 +178,14 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": -78968624.0,
-      "equity": 583629874,
+      "equity": 583630242,
       "revenue": 1976133587.0,
       "netIncomeYearAgo": 27421994.0,
       "revenueYearAgo": 1702351364.0,
       "totalDebt": 133440366.0,
       "yearlyChecked": "2025-12-31",
       "source": "https://english.mubasher.info/markets/EGX/stocks/AJWA",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "ALCN": {
       "currency": "EGP",
@@ -539,15 +539,15 @@
       "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 715140260.9399999,
-      "equity": 2725037674.5,
-      "revenue": 9270893759.59,
-      "convertedFromUsd": 53.33,
+      "netIncome": 714335677.86,
+      "equity": 2721971815.5,
+      "revenue": 9260463352.210001,
+      "convertedFromUsd": 53.27,
       "shares": 470250000,
-      "netIncomeYearAgo": 963584252.22,
-      "revenueYearAgo": 5635938771.809999,
+      "netIncomeYearAgo": 962500152.1800001,
+      "revenueYearAgo": 5629597944.39,
       "source": "https://english.mubasher.info/markets/EGX/stocks/CFGH",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "CICH": {
       "currency": "EGP",
@@ -935,15 +935,15 @@
       "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 3070821928.2999997,
-      "equity": 37511301797.1,
-      "revenue": 5181936535.389999,
-      "convertedFromUsd": 53.33,
+      "netIncome": 3067367037.7000003,
+      "equity": 37469098944.9,
+      "revenue": 5176106492.41,
+      "convertedFromUsd": 53.27,
       "shares": 37325000,
-      "netIncomeYearAgo": 3485249731.6099997,
-      "revenueYearAgo": 5260681480.19,
+      "netIncomeYearAgo": 3481328580.59,
+      "revenueYearAgo": 5254762843.610001,
       "source": "https://english.mubasher.info/markets/EGX/stocks/EGSA",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "EGTS": {
       "currency": "EGP",
@@ -1124,7 +1124,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2026-12-29",
+      "reviewedAt": "2026-12-31",
       "shares": 637845000
     },
     "FAITA": {
@@ -1137,7 +1137,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2026-12-29",
+      "reviewedAt": "2026-12-31",
       "shares": 637845000
     },
     "FERC": {
@@ -1263,14 +1263,14 @@
     },
     "GMCI": {
       "currency": "EGP",
-      "periodEnd": "2026-06-30",
+      "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": -2469001.0,
-      "equity": 525790.0,
-      "netIncomeYearAgo": -58053810.0,
+      "netIncome": -2674586.0,
+      "equity": 261281.0,
+      "netIncomeYearAgo": -57365540.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/GMCI",
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-31"
     },
     "GPIM": {
       "currency": "EGP",
@@ -1322,6 +1322,20 @@
       "revenueYearAgo": 1487765840.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/GSSC",
       "reviewedAt": "2026-12-08"
+    },
+    "GTEX": {
+      "currency": "EGP",
+      "periodEnd": "2026-03-31",
+      "periodMonths": 12,
+      "consolidated": true,
+      "netIncome": -1070047.0,
+      "equity": 20603119,
+      "revenue": 18088390.0,
+      "netIncomeYearAgo": 337500.0,
+      "revenueYearAgo": -3585147.0,
+      "yearlyChecked": "2026-03-31",
+      "source": "https://english.mubasher.info/markets/EGX/stocks/GTEX",
+      "reviewedAt": "2026-12-31"
     },
     "GTWL": {
       "currency": "EGP",
@@ -1415,12 +1429,12 @@
       "periodMonths": 12,
       "consolidated": true,
       "netIncome": 6872598.0,
-      "equity": 145582519,
+      "equity": 145582437,
       "revenue": 13823142.0,
       "netIncomeYearAgo": 14551475.0,
       "revenueYearAgo": 11776970.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ICID",
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-31"
     },
     "ICLE": {
       "currency": "EGP",
@@ -1841,15 +1855,15 @@
       "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 5013678038.87,
-      "equity": 17712340109.55,
-      "revenue": 14592488392.47,
-      "convertedFromUsd": 53.33,
+      "netIncome": 5008037298.530001,
+      "equity": 17692412481.45,
+      "revenue": 14576070816.93,
+      "convertedFromUsd": 53.27,
       "shares": 470256000,
-      "netIncomeYearAgo": 2039325174.21,
-      "revenueYearAgo": 12857905290.69,
+      "netIncomeYearAgo": 2037030789.99,
+      "revenueYearAgo": 12843439243.11,
       "source": "https://english.mubasher.info/markets/EGX/stocks/MOIL",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "MOIN": {
       "currency": "EGP",
@@ -1975,6 +1989,20 @@
       "revenueYearAgo": 279545504.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/NCCW",
       "reviewedAt": "2026-12-30"
+    },
+    "NDRL": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 12,
+      "consolidated": true,
+      "netIncome": 11703907.0,
+      "equity": 65068123.0,
+      "revenue": 32152422.0,
+      "shares": 5000000,
+      "netIncomeYearAgo": 7714687.0,
+      "revenueYearAgo": 24786714.0,
+      "source": "https://english.mubasher.info/markets/EGX/stocks/NDRL",
+      "reviewedAt": "2026-12-31"
     },
     "NEDA": {
       "currency": "EGP",
@@ -2104,14 +2132,14 @@
       "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 17321584000.0,
-      "equity": 59628273000.0,
-      "revenue": 400620293000.0,
-      "convertedFromUsd": 53.33,
-      "netIncomeYearAgo": 10932650000.0,
-      "revenueYearAgo": 297304084000.0,
+      "netIncome": 17302096000.0,
+      "equity": 59561187000.0,
+      "revenue": 400169567000.0,
+      "convertedFromUsd": 53.27,
+      "netIncomeYearAgo": 10920350000.0,
+      "revenueYearAgo": 296969596000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/ORAS",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "ORHD": {
       "currency": "EGP",
@@ -2325,14 +2353,14 @@
       "periodEnd": "2026-09-30",
       "periodMonths": 12,
       "consolidated": true,
-      "netIncome": 846584258.51,
-      "revenue": 9012756400.85,
-      "convertedFromUsd": 53.33,
+      "netIncome": 845631791.69,
+      "revenue": 9002616416.15,
+      "convertedFromUsd": 53.27,
       "shares": 33102500,
-      "netIncomeYearAgo": 1729915340.2,
-      "revenueYearAgo": 9138122005.01,
+      "netIncomeYearAgo": 1727969063.8000002,
+      "revenueYearAgo": 9127840975.19,
       "source": "https://english.mubasher.info/markets/EGX/stocks/SAIB",
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-31"
     },
     "SAUD": {
       "currency": "EGP",
@@ -2458,6 +2486,18 @@
       "revenueYearAgo": 15550886.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/SNFC",
       "reviewedAt": "2026-12-08"
+    },
+    "SPHT": {
+      "currency": "EGP",
+      "periodEnd": "2026-06-30",
+      "periodMonths": 12,
+      "consolidated": true,
+      "netIncome": 987532.0,
+      "equity": 53811809.0,
+      "shares": 84138000,
+      "netIncomeYearAgo": -12228252.0,
+      "source": "https://english.mubasher.info/markets/EGX/stocks/SPHT",
+      "reviewedAt": "2026-12-31"
     },
     "SPIN": {
       "currency": "EGP",
@@ -2666,6 +2706,19 @@
       "revenueYearAgo": 268906480.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/UNIT",
       "reviewedAt": "2026-12-30"
+    },
+    "UPMS": {
+      "currency": "EGP",
+      "periodEnd": "2026-09-30",
+      "periodMonths": 12,
+      "consolidated": true,
+      "netIncome": -1569773.0,
+      "equity": 67582422.0,
+      "netIncomeYearAgo": 2776704.0,
+      "shares": 13564718,
+      "yearlyChecked": "2026-09-30",
+      "source": "https://english.mubasher.info/markets/EGX/stocks/UPMS",
+      "reviewedAt": "2026-12-31"
     },
     "UTOP": {
       "currency": "EGP",
