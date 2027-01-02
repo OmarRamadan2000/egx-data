@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "companies": {
     "AALR": {
       "currency": "EGP",
@@ -1124,7 +1124,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2027-01-01",
+      "reviewedAt": "2027-01-02",
       "shares": 637845000
     },
     "FAITA": {
@@ -1137,7 +1137,7 @@
       "netIncomeYearAgo": 6175111000.0,
       "revenueYearAgo": 14090668000.0,
       "source": "https://english.mubasher.info/markets/EGX/stocks/FAIT",
-      "reviewedAt": "2027-01-01",
+      "reviewedAt": "2027-01-02",
       "shares": 637845000
     },
     "FERC": {
